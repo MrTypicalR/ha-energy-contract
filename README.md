@@ -55,3 +55,7 @@ Then open the integration and choose **Add tariff sheet**. Change a sheet with i
 - `tariffs.py` holds the arithmetic without Home Assistant; `python tests/test_tariffs.py` tests it.
 - `tests/test_integration.py` runs in a real Home Assistant with `pytest-homeassistant-custom-component`
   (Linux; see the GitHub workflow).
+
+## License
+
+[MIT](LICENSE)
