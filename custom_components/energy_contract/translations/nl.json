@@ -1,0 +1,212 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Energiecontract",
+        "description": "Voeg hierna de tarievenbladen toe op de pagina van de koppeling.",
+        "data": {
+          "name": "Naam",
+          "tariff_entity": "Tariefsensor van de meter",
+          "low_value": "Waarde voor het daltarief",
+          "cost_entities": "Kostensensoren"
+        },
+        "data_description": {
+          "tariff_entity": "De sensor die zegt welk tarief loopt, zoals het stroomtarief van een P1-meter. Laat leeg bij een enkel tarief.",
+          "low_value": "De waarde van die sensor tijdens het daltarief. Meestal 1.",
+          "cost_entities": "Optioneel: sensoren met de verbruikskosten van deze maand, zoals maandmeters op de kostensensoren van Energie. Kosten deze maand telt ze op bij de vaste kosten."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Het energiecontract is al ingesteld."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Energiecontract",
+        "data": {
+          "tariff_entity": "Tariefsensor van de meter",
+          "low_value": "Waarde voor het daltarief",
+          "cost_entities": "Kostensensoren"
+        },
+        "data_description": {
+          "tariff_entity": "De sensor die zegt welk tarief loopt, zoals het stroomtarief van een P1-meter. Laat leeg bij een enkel tarief.",
+          "low_value": "De waarde van die sensor tijdens het daltarief. Meestal 1.",
+          "cost_entities": "Optioneel: sensoren met de verbruikskosten van deze maand, zoals maandmeters op de kostensensoren van Energie. Kosten deze maand telt ze op bij de vaste kosten."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "tariff": {
+      "initiate_flow": {
+        "user": "Tarievenblad toevoegen"
+      },
+      "entry_type": "Tarievenblad",
+      "step": {
+        "user": {
+          "title": "Tarievenblad",
+          "description": "De prijzen die op een datum ingaan. Laat een veld leeg om de prijs van het blad ervoor te houden.",
+          "data": {
+            "valid_from": "Geldig vanaf",
+            "name": "Naam"
+          },
+          "data_description": {
+            "name": "Bijvoorbeeld de leverancier of de netbeheerder en het jaar."
+          },
+          "sections": {
+            "electricity": {
+              "name": "Stroom",
+              "description": "Prijs per kWh, inclusief belastingen en btw.",
+              "data": {
+                "electricity_normal": "Normaal tarief",
+                "electricity_low": "Daltarief",
+                "electricity_single": "Enkel tarief"
+              },
+              "data_description": {
+                "electricity_single": "Telt als er geen tariefsensor is ingesteld, of als er geen normaal- en dalprijs is."
+              }
+            },
+            "return": {
+              "name": "Teruglevering",
+              "data": {
+                "return_compensation": "Terugleververgoeding (per kWh)",
+                "return_costs": "Terugleverkosten (per kWh)",
+                "netting": "Salderen"
+              },
+              "data_description": {
+                "netting": "Aan: een teruggeleverde kWh is de stroomprijs waard. Uit: hij is de vergoeding waard. Allebei min de terugleverkosten."
+              }
+            },
+            "gas": {
+              "name": "Gas",
+              "data": {
+                "gas": "Prijs per m³"
+              }
+            },
+            "fixed": {
+              "name": "Vaste kosten",
+              "description": "Per dag of per maand, inclusief btw. Een bedrag per maand wordt over de dagen van de maand verdeeld.",
+              "data": {
+                "electricity_delivery_day": "Vaste leveringskosten stroom (€ per dag)",
+                "electricity_delivery_month": "Vaste leveringskosten stroom (€ per maand)",
+                "electricity_grid_day": "Netbeheerkosten stroom (€ per dag)",
+                "gas_delivery_day": "Vaste leveringskosten gas (€ per dag)",
+                "gas_delivery_month": "Vaste leveringskosten gas (€ per maand)",
+                "gas_grid_day": "Netbeheerkosten gas (€ per dag)",
+                "tax_reduction_day": "Vermindering energiebelasting (€ per dag)"
+              },
+              "data_description": {
+                "tax_reduction_day": "Vul het in als positief bedrag; het gaat eraf.",
+                "electricity_grid_day": "Op sommige rekeningen: systeembeheerkosten."
+              }
+            }
+          }
+        },
+        "reconfigure": {
+          "title": "Tarievenblad wijzigen",
+          "description": "De prijzen die op een datum ingaan. Laat een veld leeg om de prijs van het blad ervoor te houden.",
+          "data": {
+            "valid_from": "Geldig vanaf",
+            "name": "Naam"
+          },
+          "data_description": {
+            "name": "Bijvoorbeeld de leverancier of de netbeheerder en het jaar."
+          },
+          "sections": {
+            "electricity": {
+              "name": "Stroom",
+              "description": "Prijs per kWh, inclusief belastingen en btw.",
+              "data": {
+                "electricity_normal": "Normaal tarief",
+                "electricity_low": "Daltarief",
+                "electricity_single": "Enkel tarief"
+              },
+              "data_description": {
+                "electricity_single": "Telt als er geen tariefsensor is ingesteld, of als er geen normaal- en dalprijs is."
+              }
+            },
+            "return": {
+              "name": "Teruglevering",
+              "data": {
+                "return_compensation": "Terugleververgoeding (per kWh)",
+                "return_costs": "Terugleverkosten (per kWh)",
+                "netting": "Salderen"
+              },
+              "data_description": {
+                "netting": "Aan: een teruggeleverde kWh is de stroomprijs waard. Uit: hij is de vergoeding waard. Allebei min de terugleverkosten."
+              }
+            },
+            "gas": {
+              "name": "Gas",
+              "data": {
+                "gas": "Prijs per m³"
+              }
+            },
+            "fixed": {
+              "name": "Vaste kosten",
+              "description": "Per dag of per maand, inclusief btw. Een bedrag per maand wordt over de dagen van de maand verdeeld.",
+              "data": {
+                "electricity_delivery_day": "Vaste leveringskosten stroom (€ per dag)",
+                "electricity_delivery_month": "Vaste leveringskosten stroom (€ per maand)",
+                "electricity_grid_day": "Netbeheerkosten stroom (€ per dag)",
+                "gas_delivery_day": "Vaste leveringskosten gas (€ per dag)",
+                "gas_delivery_month": "Vaste leveringskosten gas (€ per maand)",
+                "gas_grid_day": "Netbeheerkosten gas (€ per dag)",
+                "tax_reduction_day": "Vermindering energiebelasting (€ per dag)"
+              },
+              "data_description": {
+                "tax_reduction_day": "Vul het in als positief bedrag; het gaat eraf.",
+                "electricity_grid_day": "Op sommige rekeningen: systeembeheerkosten."
+              }
+            }
+          }
+        }
+      },
+      "error": {
+        "invalid_date": "Vul een geldige datum in.",
+        "no_prices": "Vul minstens één prijs in."
+      },
+      "abort": {
+        "reconfigure_successful": "Het tarievenblad is gewijzigd."
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "electricity_price": {
+        "name": "Stroomprijs"
+      },
+      "return_price": {
+        "name": "Terugleverprijs"
+      },
+      "gas_price": {
+        "name": "Gasprijs"
+      },
+      "fixed_costs_per_day": {
+        "name": "Vaste kosten per dag"
+      },
+      "fixed_costs_this_month": {
+        "name": "Vaste kosten deze maand"
+      },
+      "costs_this_month": {
+        "name": "Kosten deze maand"
+      },
+      "tariff_sheet": {
+        "name": "Tarievenblad"
+      },
+      "next_tariff_change": {
+        "name": "Volgende tariefwijziging"
+      }
+    }
+  },
+  "selector": {
+    "netting": {
+      "options": {
+        "on": "Aan",
+        "off": "Uit"
+      }
+    }
+  }
+}

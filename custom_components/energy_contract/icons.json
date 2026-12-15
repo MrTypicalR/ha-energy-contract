@@ -1,0 +1,14 @@
+{
+  "entity": {
+    "sensor": {
+      "electricity_price": { "default": "mdi:flash" },
+      "return_price": { "default": "mdi:transmission-tower-export" },
+      "gas_price": { "default": "mdi:fire" },
+      "fixed_costs_per_day": { "default": "mdi:calendar-today" },
+      "fixed_costs_this_month": { "default": "mdi:calendar-month" },
+      "costs_this_month": { "default": "mdi:cash-multiple" },
+      "tariff_sheet": { "default": "mdi:file-document-outline" },
+      "next_tariff_change": { "default": "mdi:calendar-arrow-right" }
+    }
+  }
+}

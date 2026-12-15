@@ -1,0 +1,212 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Energy contract",
+        "description": "After this, add the tariff sheets on the page of the integration.",
+        "data": {
+          "name": "Name",
+          "tariff_entity": "Tariff sensor of the meter",
+          "low_value": "Value for the low tariff",
+          "cost_entities": "Cost sensors"
+        },
+        "data_description": {
+          "tariff_entity": "The sensor that says which tariff runs, such as the electricity tariff of a P1 meter. Leave empty for a single tariff.",
+          "low_value": "The state of that sensor during the low tariff. Usually 1.",
+          "cost_entities": "Optional: sensors with the usage costs of this month, such as monthly meters on the Energy cost sensors. Costs this month adds them to the fixed costs."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "The energy contract is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Energy contract",
+        "data": {
+          "tariff_entity": "Tariff sensor of the meter",
+          "low_value": "Value for the low tariff",
+          "cost_entities": "Cost sensors"
+        },
+        "data_description": {
+          "tariff_entity": "The sensor that says which tariff runs, such as the electricity tariff of a P1 meter. Leave empty for a single tariff.",
+          "low_value": "The state of that sensor during the low tariff. Usually 1.",
+          "cost_entities": "Optional: sensors with the usage costs of this month, such as monthly meters on the Energy cost sensors. Costs this month adds them to the fixed costs."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "tariff": {
+      "initiate_flow": {
+        "user": "Add tariff sheet"
+      },
+      "entry_type": "Tariff sheet",
+      "step": {
+        "user": {
+          "title": "Tariff sheet",
+          "description": "The prices that start on a date. Leave a field empty to keep the price of the sheet before.",
+          "data": {
+            "valid_from": "Valid from",
+            "name": "Name"
+          },
+          "data_description": {
+            "name": "For example the supplier or the network operator and the year."
+          },
+          "sections": {
+            "electricity": {
+              "name": "Electricity",
+              "description": "Price per kWh, including taxes and VAT.",
+              "data": {
+                "electricity_normal": "Normal tariff",
+                "electricity_low": "Low tariff",
+                "electricity_single": "Single tariff"
+              },
+              "data_description": {
+                "electricity_single": "Used when no tariff sensor is set, or when there is no normal and low price."
+              }
+            },
+            "return": {
+              "name": "Returned electricity",
+              "data": {
+                "return_compensation": "Return compensation (per kWh)",
+                "return_costs": "Return costs (per kWh)",
+                "netting": "Netting"
+              },
+              "data_description": {
+                "netting": "On: a returned kWh is worth the electricity price. Off: it is worth the compensation. Both minus the return costs."
+              }
+            },
+            "gas": {
+              "name": "Gas",
+              "data": {
+                "gas": "Price per m³"
+              }
+            },
+            "fixed": {
+              "name": "Fixed costs",
+              "description": "Per day or per month, including VAT. A monthly amount is spread over the days of the month.",
+              "data": {
+                "electricity_delivery_day": "Electricity fixed delivery costs (€ per day)",
+                "electricity_delivery_month": "Electricity fixed delivery costs (€ per month)",
+                "electricity_grid_day": "Electricity grid costs (€ per day)",
+                "gas_delivery_day": "Gas fixed delivery costs (€ per day)",
+                "gas_delivery_month": "Gas fixed delivery costs (€ per month)",
+                "gas_grid_day": "Gas grid costs (€ per day)",
+                "tax_reduction_day": "Energy tax reduction (€ per day)"
+              },
+              "data_description": {
+                "tax_reduction_day": "Enter it as a positive amount; it is subtracted.",
+                "electricity_grid_day": "Called system operator costs on some bills."
+              }
+            }
+          }
+        },
+        "reconfigure": {
+          "title": "Change tariff sheet",
+          "description": "The prices that start on a date. Leave a field empty to keep the price of the sheet before.",
+          "data": {
+            "valid_from": "Valid from",
+            "name": "Name"
+          },
+          "data_description": {
+            "name": "For example the supplier or the network operator and the year."
+          },
+          "sections": {
+            "electricity": {
+              "name": "Electricity",
+              "description": "Price per kWh, including taxes and VAT.",
+              "data": {
+                "electricity_normal": "Normal tariff",
+                "electricity_low": "Low tariff",
+                "electricity_single": "Single tariff"
+              },
+              "data_description": {
+                "electricity_single": "Used when no tariff sensor is set, or when there is no normal and low price."
+              }
+            },
+            "return": {
+              "name": "Returned electricity",
+              "data": {
+                "return_compensation": "Return compensation (per kWh)",
+                "return_costs": "Return costs (per kWh)",
+                "netting": "Netting"
+              },
+              "data_description": {
+                "netting": "On: a returned kWh is worth the electricity price. Off: it is worth the compensation. Both minus the return costs."
+              }
+            },
+            "gas": {
+              "name": "Gas",
+              "data": {
+                "gas": "Price per m³"
+              }
+            },
+            "fixed": {
+              "name": "Fixed costs",
+              "description": "Per day or per month, including VAT. A monthly amount is spread over the days of the month.",
+              "data": {
+                "electricity_delivery_day": "Electricity fixed delivery costs (€ per day)",
+                "electricity_delivery_month": "Electricity fixed delivery costs (€ per month)",
+                "electricity_grid_day": "Electricity grid costs (€ per day)",
+                "gas_delivery_day": "Gas fixed delivery costs (€ per day)",
+                "gas_delivery_month": "Gas fixed delivery costs (€ per month)",
+                "gas_grid_day": "Gas grid costs (€ per day)",
+                "tax_reduction_day": "Energy tax reduction (€ per day)"
+              },
+              "data_description": {
+                "tax_reduction_day": "Enter it as a positive amount; it is subtracted.",
+                "electricity_grid_day": "Called system operator costs on some bills."
+              }
+            }
+          }
+        }
+      },
+      "error": {
+        "invalid_date": "Enter a valid date.",
+        "no_prices": "Fill in at least one price."
+      },
+      "abort": {
+        "reconfigure_successful": "The tariff sheet was changed."
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "electricity_price": {
+        "name": "Electricity price"
+      },
+      "return_price": {
+        "name": "Return price"
+      },
+      "gas_price": {
+        "name": "Gas price"
+      },
+      "fixed_costs_per_day": {
+        "name": "Fixed costs per day"
+      },
+      "fixed_costs_this_month": {
+        "name": "Fixed costs this month"
+      },
+      "costs_this_month": {
+        "name": "Costs this month"
+      },
+      "tariff_sheet": {
+        "name": "Tariff sheet"
+      },
+      "next_tariff_change": {
+        "name": "Next tariff change"
+      }
+    }
+  },
+  "selector": {
+    "netting": {
+      "options": {
+        "on": "On",
+        "off": "Off"
+      }
+    }
+  }
+}
