@@ -1,5 +1,7 @@
 # Energy Contract for Home Assistant
 
+<img src="custom_components/energy_contract/brand/icon.png" alt="Energy Contract icon" width="96" align="right">
+
 All the tariffs of your energy contract in one place, each with the date it starts. Home Assistant switches to new
 prices by itself on that date, so the Energy dashboard and your cost sensors are always right.
 

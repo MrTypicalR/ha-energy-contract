@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>Energy Contract</title>
+  <rect width="128" height="128" rx="28" fill="#F2A516"/>
+  <path d="M38 24 H76 L92 40 V100 Q92 104 88 104 H42 Q38 104 38 100 Z" fill="#FFFFFF"/>
+  <path d="M76 24 V40 H92" fill="none" stroke="#F2A516" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M70 44 L50 72 H62 L57 94 L78 64 H66 Z" fill="#F2A516" stroke="#F2A516" stroke-width="2" stroke-linejoin="round"/>
+</svg>
