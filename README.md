@@ -31,6 +31,8 @@ A sheet can hold:
 | Fixed costs per day | The fixed costs of today, minus the tax reduction. |
 | Fixed costs this month | Fixed costs from the 1st up to and including today, each day with its own prices. |
 | Costs this month | Fixed costs plus the cost sensors you choose, such as monthly meters on the Energy cost sensors. Only when you choose cost sensors. |
+| Electricity costs this month | The part of Costs this month that is for electricity, minus the tax reduction. Only when you choose gas cost sensors. |
+| Gas costs this month | The part of Costs this month that is for gas. Only when you choose gas cost sensors. |
 | Tariff sheet | The date of the sheet in force; the prices in force are in its attributes. |
 | Next tariff change | The date of the next sheet. |
 
@@ -40,7 +42,7 @@ Energy, "Use an entity with current price").
 ## Installation
 
 With the Home Assistant Marketplace: add this repository as a custom repository (category Integration), download
-Energy Contract and restart Home Assistant. The repository is private, so the Marketplace needs access to it.
+Energy Contract and restart Home Assistant.
 By hand: copy `custom_components/energy_contract` to the `custom_components` folder and restart.
 
 Then add the integration (Settings > Devices & services > Add integration > Energy Contract):
@@ -49,6 +51,7 @@ Then add the integration (Settings > Devices & services > Add integration > Ener
   meter. Leave it empty for a single tariff.
 - **Value for the low tariff**: the state of that sensor during the low tariff, usually `1`.
 - **Cost sensors** (optional): sensors with this month's usage costs.
+- **Gas cost sensors** (optional): which of those are for gas. Electricity and gas always add up to Costs this month.
 
 Then open the integration and choose **Add tariff sheet**. Change a sheet with its three dots > Reconfigure.
 

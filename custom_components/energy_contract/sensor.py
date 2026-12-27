@@ -97,15 +97,34 @@ COSTS_THIS_MONTH = ContractSensorDescription(
     value_fn=lambda c: c.costs_this_month(),
 )
 
+SPLIT_COSTS: tuple[ContractSensorDescription, ...] = (
+    ContractSensorDescription(
+        key="electricity_costs_this_month",
+        translation_key="electricity_costs_this_month",
+        device_class=SensorDeviceClass.MONETARY,
+        suggested_display_precision=2,
+        value_fn=lambda c: c.electricity_costs_this_month(),
+    ),
+    ContractSensorDescription(
+        key="gas_costs_this_month",
+        translation_key="gas_costs_this_month",
+        device_class=SensorDeviceClass.MONETARY,
+        suggested_display_precision=2,
+        value_fn=lambda c: c.gas_costs_this_month(),
+    ),
+)
+
 
 async def async_setup_entry(
     hass: HomeAssistant, entry: ContractConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback
 ) -> None:
-    """The sensors of the contract; Costs this month only when cost sensors are chosen."""
+    """The sensors of the contract. Costs this month needs cost sensors, its split needs gas cost sensors."""
     contract = entry.runtime_data
     descriptions = list(SENSORS)
     if contract.cost_entities:
         descriptions.append(COSTS_THIS_MONTH)
+    if contract.gas_cost_entities:
+        descriptions.extend(SPLIT_COSTS)
     async_add_entities(ContractSensor(contract, d) for d in descriptions)
 
 

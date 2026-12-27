@@ -33,6 +33,7 @@ from homeassistant.helpers.selector import (
 from . import tariffs
 from .const import (
     CONF_COST_ENTITIES,
+    CONF_GAS_COST_ENTITIES,
     CONF_LOW_VALUE,
     CONF_TARIFF_ENTITY,
     DEFAULT_LOW_VALUE,
@@ -49,6 +50,7 @@ def _settings_fields() -> dict[Any, Any]:
         vol.Optional(CONF_TARIFF_ENTITY): EntitySelector(EntitySelectorConfig(domain="sensor")),
         vol.Required(CONF_LOW_VALUE, default=DEFAULT_LOW_VALUE): TextSelector(),
         vol.Optional(CONF_COST_ENTITIES): EntitySelector(EntitySelectorConfig(domain="sensor", multiple=True)),
+        vol.Optional(CONF_GAS_COST_ENTITIES): EntitySelector(EntitySelectorConfig(domain="sensor", multiple=True)),
     }
 
 
@@ -57,6 +59,7 @@ def _settings(user_input: dict[str, Any]) -> dict[str, Any]:
         CONF_TARIFF_ENTITY: user_input.get(CONF_TARIFF_ENTITY) or "",
         CONF_LOW_VALUE: str(user_input.get(CONF_LOW_VALUE) or DEFAULT_LOW_VALUE).strip(),
         CONF_COST_ENTITIES: list(user_input.get(CONF_COST_ENTITIES) or []),
+        CONF_GAS_COST_ENTITIES: list(user_input.get(CONF_GAS_COST_ENTITIES) or []),
     }
 
 
@@ -96,7 +99,7 @@ class EnergyContractOptionsFlow(OptionsFlow):
             return self.async_create_entry(data=_settings(user_input))
         current = {
             key: entry_setting(self.config_entry, key)
-            for key in (CONF_TARIFF_ENTITY, CONF_LOW_VALUE, CONF_COST_ENTITIES)
+            for key in (CONF_TARIFF_ENTITY, CONF_LOW_VALUE, CONF_COST_ENTITIES, CONF_GAS_COST_ENTITIES)
             if entry_setting(self.config_entry, key)
         }
         return self.async_show_form(

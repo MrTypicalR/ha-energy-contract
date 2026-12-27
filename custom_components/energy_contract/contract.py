@@ -13,7 +13,14 @@ from homeassistant.helpers.event import async_track_state_change_event, async_tr
 from homeassistant.util import dt as dt_util
 
 from . import tariffs
-from .const import CONF_COST_ENTITIES, CONF_LOW_VALUE, CONF_TARIFF_ENTITY, DEFAULT_LOW_VALUE, SUBENTRY_TARIFF
+from .const import (
+    CONF_COST_ENTITIES,
+    CONF_GAS_COST_ENTITIES,
+    CONF_LOW_VALUE,
+    CONF_TARIFF_ENTITY,
+    DEFAULT_LOW_VALUE,
+    SUBENTRY_TARIFF,
+)
 
 type ContractConfigEntry = ConfigEntry[EnergyContract]
 
@@ -39,7 +46,11 @@ class EnergyContract:
         ]
         self.tariff_entity: str | None = entry_setting(entry, CONF_TARIFF_ENTITY) or None
         self.low_value = str(entry_setting(entry, CONF_LOW_VALUE, DEFAULT_LOW_VALUE))
-        self.cost_entities: list[str] = list(entry_setting(entry, CONF_COST_ENTITIES, []) or [])
+        self.gas_cost_entities: list[str] = list(entry_setting(entry, CONF_GAS_COST_ENTITIES, []) or [])
+        # A gas cost sensor counts once, also when it is not among the cost sensors.
+        self.cost_entities: list[str] = list(
+            dict.fromkeys([*(entry_setting(entry, CONF_COST_ENTITIES, []) or []), *self.gas_cost_entities])
+        )
         self._listeners: list[Callable[[], None]] = []
 
     @callback
@@ -122,11 +133,24 @@ class EnergyContract:
 
     def costs_this_month(self) -> float | None:
         """Fixed costs this month plus the cost sensors (for example monthly meters on the Energy cost sensors)."""
-        fixed = self.fixed_this_month()
+        return self._with_sensors(self.fixed_this_month(), self.cost_entities)
+
+    def gas_costs_this_month(self) -> float | None:
+        """The part of Costs this month that is for gas: its fixed costs plus the gas cost sensors."""
+        fixed = tariffs.fixed_month_to_date(self.sheets, self.today(), tariffs.gas_fixed_per_day)
+        return self._with_sensors(fixed, self.gas_cost_entities)
+
+    def electricity_costs_this_month(self) -> float | None:
+        """The rest of Costs this month, so electricity and gas always add up to the total."""
+        total, gas = self.costs_this_month(), self.gas_costs_this_month()
+        return None if total is None or gas is None else round(total - gas, 2)
+
+    def _with_sensors(self, fixed: float | None, entity_ids: list[str]) -> float | None:
+        """An amount plus the values of cost sensors. None when one of them has no value."""
         if fixed is None:
             return None
         total = fixed
-        for entity_id in self.cost_entities:
+        for entity_id in entity_ids:
             state = self.hass.states.get(entity_id)
             if state is None or state.state in (STATE_UNKNOWN, STATE_UNAVAILABLE):
                 return None

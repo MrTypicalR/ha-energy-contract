@@ -8,12 +8,14 @@
           "name": "Naam",
           "tariff_entity": "Tariefsensor van de meter",
           "low_value": "Waarde voor het daltarief",
-          "cost_entities": "Kostensensoren"
+          "cost_entities": "Kostensensoren",
+          "gas_cost_entities": "Kostensensoren voor gas"
         },
         "data_description": {
           "tariff_entity": "De sensor die zegt welk tarief loopt, zoals het stroomtarief van een P1-meter. Laat leeg bij een enkel tarief.",
           "low_value": "De waarde van die sensor tijdens het daltarief. Meestal 1.",
-          "cost_entities": "Optioneel: sensoren met de verbruikskosten van deze maand, zoals maandmeters op de kostensensoren van Energie. Kosten deze maand telt ze op bij de vaste kosten."
+          "cost_entities": "Optioneel: sensoren met de verbruikskosten van deze maand, zoals maandmeters op de kostensensoren van Energie. Kosten deze maand telt ze op bij de vaste kosten.",
+          "gas_cost_entities": "Optioneel: welke van de kostensensoren voor gas zijn. Daarmee krijg je ook Stroomkosten deze maand en Gaskosten deze maand."
         }
       }
     },
@@ -28,12 +30,14 @@
         "data": {
           "tariff_entity": "Tariefsensor van de meter",
           "low_value": "Waarde voor het daltarief",
-          "cost_entities": "Kostensensoren"
+          "cost_entities": "Kostensensoren",
+          "gas_cost_entities": "Kostensensoren voor gas"
         },
         "data_description": {
           "tariff_entity": "De sensor die zegt welk tarief loopt, zoals het stroomtarief van een P1-meter. Laat leeg bij een enkel tarief.",
           "low_value": "De waarde van die sensor tijdens het daltarief. Meestal 1.",
-          "cost_entities": "Optioneel: sensoren met de verbruikskosten van deze maand, zoals maandmeters op de kostensensoren van Energie. Kosten deze maand telt ze op bij de vaste kosten."
+          "cost_entities": "Optioneel: sensoren met de verbruikskosten van deze maand, zoals maandmeters op de kostensensoren van Energie. Kosten deze maand telt ze op bij de vaste kosten.",
+          "gas_cost_entities": "Optioneel: welke van de kostensensoren voor gas zijn. Daarmee krijg je ook Stroomkosten deze maand en Gaskosten deze maand."
         }
       }
     }
@@ -192,6 +196,12 @@
       },
       "costs_this_month": {
         "name": "Kosten deze maand"
+      },
+      "electricity_costs_this_month": {
+        "name": "Stroomkosten deze maand"
+      },
+      "gas_costs_this_month": {
+        "name": "Gaskosten deze maand"
       },
       "tariff_sheet": {
         "name": "Tarievenblad"

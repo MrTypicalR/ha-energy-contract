@@ -8,12 +8,14 @@
           "name": "Name",
           "tariff_entity": "Tariff sensor of the meter",
           "low_value": "Value for the low tariff",
-          "cost_entities": "Cost sensors"
+          "cost_entities": "Cost sensors",
+          "gas_cost_entities": "Gas cost sensors"
         },
         "data_description": {
           "tariff_entity": "The sensor that says which tariff runs, such as the electricity tariff of a P1 meter. Leave empty for a single tariff.",
           "low_value": "The state of that sensor during the low tariff. Usually 1.",
-          "cost_entities": "Optional: sensors with the usage costs of this month, such as monthly meters on the Energy cost sensors. Costs this month adds them to the fixed costs."
+          "cost_entities": "Optional: sensors with the usage costs of this month, such as monthly meters on the Energy cost sensors. Costs this month adds them to the fixed costs.",
+          "gas_cost_entities": "Optional: which of the cost sensors are for gas. With them you also get Electricity costs this month and Gas costs this month."
         }
       }
     },
@@ -28,12 +30,14 @@
         "data": {
           "tariff_entity": "Tariff sensor of the meter",
           "low_value": "Value for the low tariff",
-          "cost_entities": "Cost sensors"
+          "cost_entities": "Cost sensors",
+          "gas_cost_entities": "Gas cost sensors"
         },
         "data_description": {
           "tariff_entity": "The sensor that says which tariff runs, such as the electricity tariff of a P1 meter. Leave empty for a single tariff.",
           "low_value": "The state of that sensor during the low tariff. Usually 1.",
-          "cost_entities": "Optional: sensors with the usage costs of this month, such as monthly meters on the Energy cost sensors. Costs this month adds them to the fixed costs."
+          "cost_entities": "Optional: sensors with the usage costs of this month, such as monthly meters on the Energy cost sensors. Costs this month adds them to the fixed costs.",
+          "gas_cost_entities": "Optional: which of the cost sensors are for gas. With them you also get Electricity costs this month and Gas costs this month."
         }
       }
     }
@@ -192,6 +196,12 @@
       },
       "costs_this_month": {
         "name": "Costs this month"
+      },
+      "electricity_costs_this_month": {
+        "name": "Electricity costs this month"
+      },
+      "gas_costs_this_month": {
+        "name": "Gas costs this month"
       },
       "tariff_sheet": {
         "name": "Tariff sheet"

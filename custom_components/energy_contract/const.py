@@ -8,6 +8,7 @@ SUBENTRY_TARIFF = "tariff"
 CONF_TARIFF_ENTITY = "tariff_entity"
 CONF_LOW_VALUE = "low_value"
 CONF_COST_ENTITIES = "cost_entities"
+CONF_GAS_COST_ENTITIES = "gas_cost_entities"
 
 DEFAULT_NAME = "Energy contract"
 DEFAULT_LOW_VALUE = "1"

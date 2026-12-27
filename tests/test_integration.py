@@ -61,7 +61,7 @@ async def test_config_flow(hass: HomeAssistant) -> None:
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["title"] == "Energiecontract"
-    assert result["data"] == {"tariff_entity": TARIFF, "low_value": "1", "cost_entities": []}
+    assert result["data"] == {"tariff_entity": TARIFF, "low_value": "1", "cost_entities": [], "gas_cost_entities": []}
     await hass.async_block_till_done()
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
     assert result["type"] is FlowResultType.ABORT
@@ -101,9 +101,45 @@ async def test_next_sheet_and_costs(hass: HomeAssistant) -> None:
     assert sensor(hass, "next_tariff_change").state == LATER
     fixed = float(sensor(hass, "fixed_costs_this_month").state)
     assert float(sensor(hass, "costs_this_month").state) == round(fixed + 50.5, 2)
+    assert sensor(hass, "gas_costs_this_month") is None
     hass.states.async_set("sensor.gas_costs", "unavailable")
     await hass.async_block_till_done()
     assert sensor(hass, "costs_this_month").state == "unknown"
+
+
+async def test_split_costs(hass: HomeAssistant) -> None:
+    """With gas cost sensors the costs are split; electricity and gas add up to the total."""
+    hass.states.async_set("sensor.power_costs", "40.5")
+    hass.states.async_set("sensor.gas_costs", "10")
+    sheet = {**CONTRACT, "gas_grid_day": 0.5}
+    entry = await setup_contract(
+        hass, (sheet,), cost_entities=["sensor.power_costs", "sensor.gas_costs"], gas_cost_entities=["sensor.gas_costs"]
+    )
+    gas = float(sensor(hass, "gas_costs_this_month").state)
+    electricity = float(sensor(hass, "electricity_costs_this_month").state)
+    assert gas == round(0.5 * TODAY.day + 10, 2)
+    assert electricity == round(-0.40 * TODAY.day + 40.5, 2)
+    assert round(gas + electricity, 2) == float(sensor(hass, "costs_this_month").state)
+    assert sensor(hass, "gas_costs_this_month").attributes["unit_of_measurement"] == "EUR"
+
+    hass.states.async_set("sensor.gas_costs", "11")
+    await hass.async_block_till_done()
+    assert float(sensor(hass, "gas_costs_this_month").state) == round(gas + 1, 2)
+    assert float(sensor(hass, "electricity_costs_this_month").state) == electricity
+    hass.states.async_set("sensor.gas_costs", "unavailable")
+    await hass.async_block_till_done()
+    for key in ("costs_this_month", "electricity_costs_this_month", "gas_costs_this_month"):
+        assert sensor(hass, key).state == "unknown"
+
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"], {"low_value": "1", "gas_cost_entities": ["sensor.gas_costs"]}
+    )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    hass.states.async_set("sensor.gas_costs", "3")
+    await hass.async_block_till_done()
+    assert float(sensor(hass, "gas_costs_this_month").state) == round(0.5 * TODAY.day + 3, 2)
+    assert float(sensor(hass, "electricity_costs_this_month").state) == round(-0.40 * TODAY.day, 2)
 
 
 async def test_no_sheets(hass: HomeAssistant) -> None:

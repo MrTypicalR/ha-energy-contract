@@ -7,6 +7,8 @@
       "fixed_costs_per_day": { "default": "mdi:calendar-today" },
       "fixed_costs_this_month": { "default": "mdi:calendar-month" },
       "costs_this_month": { "default": "mdi:cash-multiple" },
+      "electricity_costs_this_month": { "default": "mdi:flash" },
+      "gas_costs_this_month": { "default": "mdi:fire" },
       "tariff_sheet": { "default": "mdi:file-document-outline" },
       "next_tariff_change": { "default": "mdi:calendar-arrow-right" }
     }

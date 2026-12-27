@@ -10,7 +10,7 @@ sheet = {"valid_from": "YYYY-MM-DD", "name": str, <price fields>, "netting": "on
 from __future__ import annotations
 
 import calendar
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from datetime import date
 from typing import Any
 
@@ -18,6 +18,7 @@ PER_KWH = ("electricity_normal", "electricity_low", "electricity_single", "retur
 PER_M3 = ("gas",)
 PER_DAY = ("electricity_delivery_day", "electricity_grid_day", "gas_delivery_day", "gas_grid_day")
 PER_MONTH = ("electricity_delivery_month", "gas_delivery_month")
+GAS_FIXED = ("gas_delivery_day", "gas_grid_day", "gas_delivery_month")
 REDUCTION = "tax_reduction_day"
 NUMBERS = PER_KWH + PER_M3 + PER_DAY + PER_MONTH + (REDUCTION,)
 NETTING = "netting"
@@ -94,14 +95,25 @@ def fixed_per_day(prices: dict[str, Any] | None, day: str) -> float | None:
     return round(total, 6)
 
 
-def fixed_month_to_date(sheets: list[dict[str, Any]], day: str) -> float | None:
+def gas_fixed_per_day(prices: dict[str, Any] | None, day: str) -> float | None:
+    """The part of the fixed costs of one day that is for gas. The rest, with the tax reduction, is for electricity."""
+    if prices is None:
+        return None
+    return fixed_per_day({key: prices[key] for key in GAS_FIXED if key in prices}, day)
+
+
+def fixed_month_to_date(
+    sheets: list[dict[str, Any]],
+    day: str,
+    per_day: Callable[[dict[str, Any] | None, str], float | None] = fixed_per_day,
+) -> float | None:
     """Fixed costs from the 1st of the month up to and including day, each day with the prices of that day."""
     when = date.fromisoformat(day)
     total = 0.0
     found = False
     for number in range(1, when.day + 1):
         current = when.replace(day=number).isoformat()
-        value = fixed_per_day(effective(sheets, current), current)
+        value = per_day(effective(sheets, current), current)
         if value is not None:
             total += value
             found = True

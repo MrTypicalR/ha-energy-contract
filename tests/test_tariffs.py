@@ -113,6 +113,18 @@ class FixedCostTests(unittest.TestCase):
         expected = 10 * (0.8 + 9.30 / 31) + 5 * (1.8 + 9.30 / 31)
         self.assertAlmostEqual(T.fixed_month_to_date(sheets, "2027-01-15"), round(expected, 2))
 
+    def test_gas_part_of_the_fixed_costs(self):
+        day = "2026-12-15"
+        prices = {"electricity_grid_day": 1.3, "tax_reduction_day": 1.7, "gas_grid_day": 0.5, "gas_delivery_month": 9.3}
+        self.assertAlmostEqual(T.gas_fixed_per_day(prices, day), 0.8, places=6)
+        self.assertAlmostEqual(T.fixed_per_day(prices, day), 0.4, places=6)
+        self.assertEqual(T.gas_fixed_per_day({"electricity_grid_day": 1.3}, day), 0)
+        self.assertIsNone(T.gas_fixed_per_day(None, day))
+        sheet = T.clean_sheet({"valid_from": "2026-12-01", **prices})
+        self.assertAlmostEqual(T.fixed_month_to_date([sheet], day, T.gas_fixed_per_day), 12.0)
+        self.assertAlmostEqual(T.fixed_month_to_date([sheet], day), 6.0)
+        self.assertIsNone(T.fixed_month_to_date([], day, T.gas_fixed_per_day))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)
